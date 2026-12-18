@@ -219,6 +219,44 @@
   .send-btn:active:not(:disabled){transform:translate(2px,3px) rotate(.4deg);box-shadow:1px 1px 0 rgba(64,52,42,.85)}
   .send-btn:disabled{opacity:.6;cursor:wait}
 
+
+  .hidden{display:none !important}
+  .connect-banner{
+    border:2.5px dashed #d9a441;background:#fff6dd;border-radius:14px;
+    padding:16px 14px;transform:rotate(-.4deg);
+  }
+  .connect-banner h3{
+    font-family:"Caveat",cursive;font-size:30px;line-height:1.05;margin:0 0 6px;color:#8a5a00;
+  }
+  .connect-banner p{margin:0;font-size:14.5px;font-weight:700;line-height:1.6;color:#5d4c39}
+  .field-note{margin:7px 2px 0;font-size:12.5px;font-weight:700;line-height:1.5;color:#97836d}
+  .req{color:#e4572e;font-size:14px}
+  .optional{color:#b39a72;letter-spacing:0}
+  .orders-legend{margin:0 2px 14px;font-size:13px;font-weight:800;color:#97836d}
+  .settings-note{margin:14px 2px 0;font-size:14px;font-weight:700;line-height:1.65;color:#5d4c39}
+  .settings-note b{color:#40342a}
+
+  /* Teks tombol harus utuh di HP: boleh turun dua baris, tidak kepotong */
+  button{white-space:normal;overflow-wrap:break-word}
+  .settings-btn,.mini-btn,.del-btn,.btn,.add-btn,.send-btn,.seg button{
+    text-align:center;line-height:1.25;min-width:0;max-width:100%;
+  }
+  .top-row{flex-wrap:wrap}
+  .btn-row .btn{flex:1 1 160px}
+  .add-btn{padding:12px 16px;line-height:1.1}
+  .send-btn{padding:8px 12px;line-height:1.05}
+  .send-btn span{min-width:0;overflow-wrap:break-word}
+  .seg button{padding:8px 6px}
+  .summary .s-rows{flex-wrap:wrap}
+  button svg{flex:0 0 auto}
+  .send-total .t-amount{white-space:nowrap}
+  @media (max-width:380px){
+    .btn-row .btn{flex-basis:132px;padding:12px 10px;font-size:14px}
+    .send-total{padding:8px 9px}
+    .send-btn{font-size:23px;padding:8px 8px}
+    .add-btn{font-size:24px}
+    .settings-btn{padding:9px 11px;font-size:13.5px}
+  }
   @media (max-width:430px){
     h1{max-width:70%}
     .sticker-semangat{top:2px;font-size:19px;padding:2px 12px 4px}
@@ -226,7 +264,7 @@
     .grid-2{grid-template-columns:1fr 1fr;gap:8px}
     .send-total{padding:8px 11px}
     .send-total .t-amount{font-size:15px}
-    .send-btn{font-size:25px;min-height:58px;white-space:nowrap}
+    .send-btn{font-size:25px;min-height:58px;white-space:normal}
     .card-head .hint{display:none}
   }
   @media (prefers-reduced-motion:reduce){
@@ -257,11 +295,35 @@
     <div class="tape pink" aria-hidden="true"></div>
     <div class="card-head">
       <span class="card-ico">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/></svg>
+      </span>
+      <h2>Cara pasangnya</h2>
+    </div>
+    <p class="settings-note" style="margin-top:0">Pemasangan ini <b>cuma sekali</b>, dan yang memasang cukup <b>yang punya akses edit spreadsheet</b> (pemilik atau bosnya). Sesudah terpasang, yang isi form tinggal pakai, tidak perlu mengulang langkah ini.</p>
+    <ol class="steps">
+      <li>Buka spreadsheet rekap toko, pakai akun yang punya akses edit.</li>
+      <li>Klik menu <b>Extensions</b>, lalu <b>Apps Script</b>.</li>
+      <li>Hapus isi editornya, copy kode di bawah ini, tempel di sana, lalu simpan.</li>
+      <li>Klik <b>Deploy</b>, pilih <b>New deployment</b>. Kalau jenisnya belum dipilih, klik ikon gerigi lalu pilih <b>Web app</b>.</li>
+      <li><b>Execute as</b> pilih <b>Me</b>, <b>Who has access</b> pilih <b>Anyone</b>, lalu klik <b>Deploy</b>.</li>
+      <li>Kalau Google minta otorisasi, pilih akun pemilik spreadsheet. Kalau muncul peringatan, klik <b>Advanced</b> (atau <b>Lanjutan</b>), lalu <b>Go to ... (unsafe)</b>, terakhir <b>Allow</b> (atau <b>Izinkan</b>). Itu normal, izinnya buat script yang baru kamu pasang sendiri.</li>
+      <li>Copy URL yang berakhiran <b>/exec</b>, lalu tempel di kolom paling bawah panel ini.</li>
+    </ol>
+    <div class="code-box"><pre id="codeView" tabindex="0"></pre></div>
+    <div class="btn-row">
+      <button type="button" class="btn" id="copyCodeBtn">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        <span id="copyCodeLabel">Copy kode Apps Script</span>
+      </button>
+    </div>
+
+    <div class="card-head" style="margin-top:26px">
+      <span class="card-ico">
         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 10a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>
       </span>
-      <h2>Sambungkan spreadsheet</h2>
+      <h2>Terakhir, tempel URL-nya</h2>
     </div>
-    <p class="status-line" style="margin-top:0">Sekali pasang saja. Tempel URL Apps Script yang berakhiran <b>/exec</b> di sini, nanti tersimpan di HP ini.</p>
+    <p class="settings-note" style="margin-top:0">Tempel URL <b>/exec</b> hasil deploy di sini, lalu pencet <b>Simpan URL</b>. URL-nya tersimpan di browser HP ini. Kalau ganti HP atau ganti browser, cukup tempel URL yang sama di sini, <b>tidak perlu deploy ulang</b>.</p>
     <div class="field" style="margin-top:12px">
       <label class="lbl" for="scriptUrl">URL APPS SCRIPT (/exec)</label>
       <input class="input" id="scriptUrl" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://script.google.com/macros/s/.../exec">
@@ -271,28 +333,6 @@
       <button type="button" class="btn teal" id="testUrlBtn">Tes ambil daftar editor</button>
     </div>
     <p class="status-line" id="settingsStatus" role="status"></p>
-
-    <div class="card-head" style="margin-top:24px">
-      <span class="card-ico">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/></svg>
-      </span>
-      <h2>Cara pasangnya</h2>
-    </div>
-    <ol class="steps">
-      <li>Buka spreadsheet rekap toko.</li>
-      <li>Klik menu <b>Extensions</b>, lalu <b>Apps Script</b>.</li>
-      <li>Hapus isi editornya, tempel kode di bawah ini, lalu simpan.</li>
-      <li>Klik <b>Deploy</b>, pilih <b>New deployment</b>, jenisnya <b>Web app</b>.</li>
-      <li><b>Execute as</b> pilih <b>Me</b>, <b>Who has access</b> pilih <b>Anyone</b>, lalu Deploy.</li>
-      <li>Copy URL yang berakhiran <b>/exec</b>, tempel di kolom atas, pencet Simpan URL.</li>
-    </ol>
-    <div class="code-box"><pre id="codeView" tabindex="0"></pre></div>
-    <div class="btn-row">
-      <button type="button" class="btn" id="copyCodeBtn">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-        <span id="copyCodeLabel">Copy kode Apps Script</span>
-      </button>
-    </div>
   </section>
 
   <!-- Editor -->
@@ -305,18 +345,26 @@
       <h2>Editornya siapa?</h2>
       <span class="hint">pilih dulu ya</span>
     </div>
-    <div class="field">
-      <label class="lbl" for="editorTab">TAB EDITOR DI SPREADSHEET</label>
-      <select class="input" id="editorTab"></select>
+    <div class="connect-banner" id="connectBanner" role="status">
+      <h3 id="connectBannerTitle">Spreadsheet belum tersambung</h3>
+      <p id="connectBannerText">Pasang sekali saja lewat Pengaturan di atas. Sesudah tersambung, pilihan tab editornya muncul sendiri di sini, diambil langsung dari spreadsheet.</p>
+      <button type="button" class="mini-btn" id="openSettingsBtn">Buka Pengaturan</button>
     </div>
-    <div class="field">
-      <label class="lbl" for="editorName">NAMA EDITOR</label>
-      <input class="input" id="editorName" type="text" autocomplete="off" placeholder="Nama editornya">
+    <div id="editorFields" class="hidden">
+      <div class="field">
+        <label class="lbl" for="editorTab">TAB EDITOR DI SPREADSHEET</label>
+        <select class="input" id="editorTab"></select>
+      </div>
+      <div class="field">
+        <label class="lbl" for="editorName">NAMA EDITOR <span class="optional">(terisi otomatis)</span></label>
+        <input class="input" id="editorName" type="text" autocomplete="off" placeholder="Otomatis dari tab terpilih">
+        <p class="field-note">Terisi otomatis dari tab editor yang dipilih, jadi tidak perlu diketik. Ubah hanya kalau namanya memang beda.</p>
+      </div>
+      <p class="status-line" id="editorStatus" role="status"></p>
     </div>
-    <p class="status-line" id="editorStatus" role="status"></p>
-    <button type="button" class="mini-btn" id="refreshEditorsBtn">
+    <button type="button" class="mini-btn hidden" id="refreshEditorsBtn">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 3v4h-4"/></svg>
-      Ambil daftar editor dari spreadsheet
+      Ambil ulang daftar editor dari spreadsheet
     </button>
   </section>
 
@@ -330,6 +378,7 @@
       <h2>Orderannya</h2>
       <span class="hint" id="orderCountHint">1 baris</span>
     </div>
+    <p class="orders-legend"><span class="req">*</span> wajib diisi. Nomor boleh kosong, santai saja.</p>
     <div class="orders" id="orders"></div>
     <button type="button" class="add-btn" id="addOrderBtn">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
@@ -507,6 +556,12 @@ function doPost(e) {
   var settingsToggle = document.getElementById("settingsToggle");
   var scriptUrlEl = document.getElementById("scriptUrl");
   var settingsStatusEl = document.getElementById("settingsStatus");
+  var editorFieldsEl = document.getElementById("editorFields");
+  var connectBannerEl = document.getElementById("connectBanner");
+  var connectBannerTitleEl = document.getElementById("connectBannerTitle");
+  var connectBannerTextEl = document.getElementById("connectBannerText");
+  var refreshEditorsBtn = document.getElementById("refreshEditorsBtn");
+  var editorsLoaded = false;
   var sendBtn = document.getElementById("sendBtn");
   var sendLabel = document.getElementById("sendLabel");
   var lastAutoName = "";
@@ -580,11 +635,6 @@ function doPost(e) {
     if (current) editorTabEl.value = current;
     updateSummary();
   }
-  function fallbackEditors() {
-    var list = [];
-    for (var i = 1; i <= 30; i++) list.push({ tab: "Editor " + i, name: "" });
-    return list;
-  }
   function applyEditorNameFromOption() {
     var opt = editorTabEl.options[editorTabEl.selectedIndex];
     var autoName = opt ? (opt.dataset.name || "") : "";
@@ -602,6 +652,27 @@ function doPost(e) {
     applyEditorNameFromOption();
   });
   editorNameEl.addEventListener("input", updateSummary);
+
+  function setConnectionState(state, message) {
+    var connected = state === "connected" || editorsLoaded;
+    editorFieldsEl.classList.toggle("hidden", !connected);
+    connectBannerEl.classList.toggle("hidden", connected);
+    refreshEditorsBtn.classList.toggle("hidden", !(connected || state === "failed"));
+    if (!connected) {
+      connectBannerTitleEl.textContent =
+        state === "loading" ? "Lagi menyambungkan..." :
+        state === "failed" ? "Belum berhasil tersambung" :
+        "Spreadsheet belum tersambung";
+      if (message) connectBannerTextEl.textContent = message;
+    }
+  }
+  function resetEditorList() {
+    editorsLoaded = false;
+    editorTabEl.innerHTML = "";
+    editorNameEl.value = "";
+    lastAutoName = "";
+    updateSummary();
+  }
 
   function normalizeEditors(data) {
     var raw = null;
@@ -624,7 +695,9 @@ function doPost(e) {
     var url = getSavedUrl();
     var statusEl = fromSettings ? settingsStatusEl : editorStatusEl;
     if (!url) {
-      editorStatusEl.textContent = "Spreadsheet belum disambungkan. Buka Pengaturan di atas buat pasang URL Apps Script sekali saja.";
+      setConnectionState("disconnected",
+        "Pasang sekali saja lewat Pengaturan di atas. Sesudah tersambung, pilihan tab editornya muncul sendiri di sini, diambil langsung dari spreadsheet.");
+      editorStatusEl.textContent = "";
       editorStatusEl.className = "status-line warn";
       if (fromSettings) {
         settingsStatusEl.textContent = "Isi dulu URL Apps Script-nya, lalu pencet Simpan URL.";
@@ -634,6 +707,10 @@ function doPost(e) {
     }
     statusEl.textContent = "Lagi mengambil daftar editor dari spreadsheet...";
     statusEl.className = "status-line";
+    if (!editorsLoaded) {
+      setConnectionState("loading",
+        "Lagi mengambil daftar editor asli dari spreadsheet. Tunggu sebentar ya, pilihan editornya muncul begitu datanya sampai.");
+    }
     var sep = url.indexOf("?") === -1 ? "?" : "&";
     return fetchWithTimeout(url + sep + "action=editors", { method: "GET" }, 20000)
       .then(function (res) { return res.text(); })
@@ -642,8 +719,10 @@ function doPost(e) {
         try { data = JSON.parse(text); } catch (e) {}
         var list = normalizeEditors(data);
         if (!list) throw new Error("Balasan daftar editor tidak terbaca. Cek lagi kode Apps Script dan URL /exec-nya.");
+        editorsLoaded = true;
         fillEditorOptions(list, true);
         applyEditorNameFromOption();
+        setConnectionState("connected");
         var note = "Daftar editor keambil dari spreadsheet, ada " + list.length + " editor. Nama editornya ikut terisi otomatis.";
         editorStatusEl.textContent = note;
         editorStatusEl.className = "status-line ok";
@@ -654,8 +733,9 @@ function doPost(e) {
         return true;
       })
       .catch(function (err) {
-        var note = "Daftar editor gagal diambil, pakai pilihan Editor 1 sampai 30 dulu ya. " +
+        var note = "Daftar editor belum berhasil diambil. Cek koneksi internet dan URL /exec di Pengaturan, lalu coba lagi ya. " +
           (err && err.name === "AbortError" ? "Koneksinya kelamaan." : (err && err.message ? err.message : ""));
+        if (!editorsLoaded) setConnectionState("failed", note);
         editorStatusEl.textContent = note;
         editorStatusEl.className = "status-line warn";
         if (fromSettings) {
@@ -665,18 +745,23 @@ function doPost(e) {
         return false;
       });
   }
-  document.getElementById("refreshEditorsBtn").addEventListener("click", function () {
+  document.getElementById("openSettingsBtn").addEventListener("click", function () {
+    openSettings();
+  });
+  refreshEditorsBtn.addEventListener("click", function () {
     var btn = this;
     btn.disabled = true;
     fetchEditors(false).then(function () { btn.disabled = false; });
   });
 
   /* ---------- baris orderan ---------- */
-  function createOrderRow() {
+  function createOrderRow(carryFrom) {
     rowSeq += 1;
     var row = document.createElement("div");
     row.className = "order";
-    row.dataset.freelance = "tidak";
+    var carryTanggal = carryFrom ? carryFrom.querySelector(".f-tanggal").value : "";
+    var carryFreelance = carryFrom ? carryFrom.dataset.freelance : "tidak";
+    row.dataset.freelance = carryFreelance === "ya" ? "ya" : "tidak";
     row.innerHTML =
       '<div class="order-head">' +
         '<span class="order-num">Orderan 1</span>' +
@@ -685,22 +770,23 @@ function doPost(e) {
           'Hapus</button>' +
       '</div>' +
       '<div class="grid-2">' +
-        '<div class="field"><label class="lbl">TANGGAL</label>' +
-          '<input class="input f-tanggal" type="date" value="' + todayIso() + '"></div>' +
-        '<div class="field"><label class="lbl">NO</label>' +
-          '<input class="input f-no" type="text" inputmode="text" autocomplete="off" placeholder="Nomor orderan"></div>' +
+        '<div class="field"><label class="lbl">TANGGAL <span class="req">*</span></label>' +
+          '<input class="input f-tanggal" type="date" aria-required="true" value="' + (carryTanggal || todayIso()) + '"></div>' +
+        '<div class="field"><label class="lbl">NO <span class="optional">(opsional)</span></label>' +
+          '<input class="input f-no" type="text" inputmode="text" autocomplete="off" placeholder="Boleh kosong"></div>' +
       '</div>' +
-      '<div class="field"><label class="lbl">KETERANGAN EDITAN</label>' +
-        '<textarea class="input f-keterangan" rows="2" placeholder="Tulis keterangan editannya"></textarea></div>' +
+      '<div class="field"><label class="lbl">KETERANGAN EDITAN <span class="req">*</span></label>' +
+        '<textarea class="input f-keterangan" rows="2" aria-required="true" placeholder="Tulis keterangan editannya"></textarea></div>' +
       '<div class="grid-2">' +
-        '<div class="field"><label class="lbl">HARGA</label>' +
+        '<div class="field"><label class="lbl">HARGA <span class="req">*</span></label>' +
           '<div class="money-wrap"><span class="rp">Rp</span>' +
-          '<input class="input f-harga" type="text" inputmode="numeric" autocomplete="off" placeholder="0"></div></div>' +
+          '<input class="input f-harga" type="text" inputmode="numeric" autocomplete="off" aria-required="true" placeholder="0"></div></div>' +
         '<div class="field"><label class="lbl">FREELANCE / LAPTOP?</label>' +
           '<div class="seg" role="group" aria-label="Freelance atau tidak">' +
-            '<button type="button" class="ya" data-val="ya" aria-pressed="false">Ya</button>' +
-            '<button type="button" class="tidak" data-val="tidak" aria-pressed="true">Tidak</button>' +
-          '</div></div>' +
+            '<button type="button" class="ya" data-val="ya" aria-pressed="' + (row.dataset.freelance === "ya" ? "true" : "false") + '">Ya</button>' +
+            '<button type="button" class="tidak" data-val="tidak" aria-pressed="' + (row.dataset.freelance === "ya" ? "false" : "true") + '">Tidak</button>' +
+          '</div>' +
+          '<p class="field-note">Pilih Ya kalau dikerjakan freelance atau pakai laptop sendiri.</p></div>' +
       '</div>';
     return row;
   }
@@ -711,8 +797,9 @@ function doPost(e) {
     }
     document.getElementById("orderCountHint").textContent = rows.length + " baris";
   }
-  function addOrderRow(focus) {
-    var row = createOrderRow();
+  function addOrderRow(focus, carry) {
+    var prevRow = carry && ordersEl.lastElementChild ? ordersEl.lastElementChild : null;
+    var row = createOrderRow(prevRow);
     ordersEl.appendChild(row);
     renumberRows();
     updateSummary();
@@ -723,7 +810,7 @@ function doPost(e) {
     }
     return row;
   }
-  document.getElementById("addOrderBtn").addEventListener("click", function () { addOrderRow(true); });
+  document.getElementById("addOrderBtn").addEventListener("click", function () { addOrderRow(true, true); });
 
   ordersEl.addEventListener("click", function (e) {
     var segBtn = e.target.closest(".seg button");
@@ -804,6 +891,12 @@ function doPost(e) {
       openSettings();
       settingsStatusEl.textContent = "Belum tersambung nih. Pasang dulu URL Apps Script di sini, sekali saja. Habis itu tombol kirim langsung jalan, isian orderanmu tetap aman.";
       settingsStatusEl.className = "status-line warn";
+      return;
+    }
+    if (!editorsLoaded) {
+      showMsg("error", "Spreadsheet belum tersambung",
+        "Daftar editor asli belum keambil, jadi orderannya belum bisa dikirim. Buka Pengaturan, pastikan URL /exec-nya benar, lalu pencet Tes ambil daftar editor. Isian orderanmu tetap aman di sini.");
+      connectBannerEl.scrollIntoView({ behavior: "smooth", block: "center" });
       return;
     }
     if (!editorTabEl.value) {
@@ -921,8 +1014,10 @@ function doPost(e) {
       return;
     }
     scriptUrlEl.classList.remove("invalid");
+    var urlChanged = url !== getSavedUrl();
     saveUrl(url);
-    settingsStatusEl.textContent = "URL tersimpan di HP ini. Lagi sekalian mengambil daftar editor...";
+    if (urlChanged) resetEditorList();
+    settingsStatusEl.textContent = "URL tersimpan di browser HP ini. Lagi sekalian mengambil daftar editor...";
     settingsStatusEl.className = "status-line ok";
     fetchEditors(true);
   });
@@ -938,6 +1033,7 @@ function doPost(e) {
       }
       scriptUrlEl.classList.remove("invalid");
       saveUrl(url);
+      resetEditorList();
     }
     var btn = this;
     btn.disabled = true;
@@ -971,15 +1067,14 @@ function doPost(e) {
   }
 
   /* ---------- mulai ---------- */
-  fillEditorOptions(fallbackEditors(), false);
   addOrderRow(false);
   var saved = getSavedUrl();
   if (saved) {
     scriptUrlEl.value = saved;
     fetchEditors(false);
   } else {
-    editorStatusEl.textContent = "Spreadsheet belum disambungkan. Buka Pengaturan di atas buat pasang URL Apps Script sekali saja, daftar editornya nanti keambil otomatis.";
-    editorStatusEl.className = "status-line warn";
+    setConnectionState("disconnected",
+      "Pasang sekali saja lewat Pengaturan di atas. Sesudah tersambung, pilihan tab editornya muncul sendiri di sini, diambil langsung dari spreadsheet.");
   }
   updateSummary();
 })();
